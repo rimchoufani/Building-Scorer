@@ -27,3 +27,10 @@ models/
 # Runtime-generated output (rebuild on each run)
 uploads/
 reports/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Claude Code internal
+.claude/
