@@ -1,0 +1,292 @@
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:       #0d0d0d;
+  --surface:  #1a1a1a;
+  --surface2: #242424;
+  --green:    #00c896;
+  --orange:   #f47a49;
+  --text:     #ffffff;
+  --muted:    #888888;
+  --border:   #2e2e2e;
+  --radius:   8px;
+  --radius-lg: 14px;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Shared buttons ────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: #000;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.4px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover   { opacity: 0.85; }
+.btn-primary:active  { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.88rem;
+  padding: 11px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+/* ── Option cards (used in questionnaire) ──────────────────────────────────── */
+.option-grid {
+  display: grid;
+  gap: 10px;
+}
+.option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.option-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.option-card {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  user-select: none;
+}
+.option-card:hover               { border-color: #444; color: var(--text); }
+.option-card.selected            { border-color: var(--green); color: var(--green); background: #00c8961a; }
+.option-card .option-icon        { font-size: 1.4rem; display: block; margin-bottom: 6px; }
+.option-card .option-label       { display: block; }
+.option-card .option-sub         { display: block; font-size: 0.72rem; color: #888; margin-top: 2px; }
+
+/* ── Toggle switch ─────────────────────────────────────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+}
+.toggle-row .toggle-label { font-size: 0.9rem; color: var(--text); }
+.toggle-row .toggle-sub   { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+.toggle {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0;
+  background: var(--border);
+  border-radius: 26px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 20px; height: 20px;
+  background: var(--muted);
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+.toggle input:checked + .toggle-track              { background: #00c89633; }
+.toggle input:checked + .toggle-track::after       { transform: translateX(20px); background: var(--green); }
+
+/* ── Text / number inputs ──────────────────────────────────────────────────── */
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+
+.field-input {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.92rem;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.18s;
+  width: 100%;
+}
+.field-input:focus  { border-color: var(--green); }
+.field-input::placeholder { color: #555; }
+
+/* ── Weight slider ─────────────────────────────────────────────────────────── */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.slider-row:last-child { border-bottom: none; }
+.slider-name   { width: 210px; font-size: 0.85rem; color: var(--text); flex-shrink: 0; }
+.slider-value  { width: 42px; text-align: right; font-size: 0.85rem; font-weight: 700; color: var(--green); font-family: 'Roboto Mono', monospace; flex-shrink: 0; }
+.slider-input  {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--green);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px #00c89622;
+}
+
+/* ── Image upload area ─────────────────────────────────────────────────────── */
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.upload-area:hover, .upload-area.drag-over { border-color: var(--green); background: #00c8960a; }
+.upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-icon  { font-size: 2rem; margin-bottom: 10px; }
+.upload-text  { font-size: 0.9rem; color: var(--muted); }
+.upload-hint  { font-size: 0.76rem; color: #555; margin-top: 6px; }
+
+.image-preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+}
+
+/* ── Progress bar ──────────────────────────────────────────────────────────── */
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 36px;
+}
+.progress-step {
+  height: 3px;
+  flex: 1;
+  border-radius: 3px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.progress-step.done    { background: var(--green); }
+.progress-step.current { background: var(--orange); }
+
+/* ── Page shell ────────────────────────────────────────────────────────────── */
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 80px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 100%;
+  max-width: 640px;
+}
+.card-title    { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+.card-subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+.section-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; margin-top: 24px; }
+.section-label:first-of-type { margin-top: 0; }
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+/* ── Shared modal overlay (used by Landing modals) ──────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-box {
+  background: #141414;
+  border: 1px solid #252525;
+  border-radius: var(--radius-lg);
+  padding: 34px 32px 28px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #252525 transparent;
+}
+
+.modal-box--sm {
+  max-width: 460px;
+}
+
+/* ── Questionnaire sticky header ─────────────────────────────────────────── */
+.q-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}

@@ -1,0 +1,29 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Model artifacts
+models/
+*.joblib
+*.pkl
+
+# Logs
+*.log
+
+# VSCode settings (optional)
+.vscode/
+
+# Runtime-generated output (rebuild on each run)
+uploads/
+reports/
